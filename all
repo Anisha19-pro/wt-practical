@@ -1,0 +1,2516 @@
+1) Personal Portfolio Website (About, Projects, Contact — responsive)
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Personal Portfolio</title>
+<style>
+/* Simple responsive portfolio using flex/grid */
+:root{--accent:#5b8df9;--bg:#f6f8ff}
+body{margin:0;font-family:Segoe UI,Arial;background:var(--bg);color:#222}
+header{background:#fff;padding:18px 24px;box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:700;color:var(--accent)}
+nav a{margin-left:14px;text-decoration:none;color:#333}
+.hero{display:grid;grid-template-columns:1fr 360px;gap:24px;max-width:1200px;margin:30px auto;padding:0 16px;align-items:center}
+.hero .intro{background:#fff;padding:24px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.projects{max-width:1200px;margin:30px auto;padding:0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.04)}
+footer{text-align:center;padding:20px;color:#666;margin-top:30px}
+.contact-form input, .contact-form textarea{width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:6px}
+.btn{display:inline-block;padding:10px 16px;background:var(--accent);color:#fff;border-radius:8px;text-decoration:none;border:none;cursor:pointer}
+@media(max-width:880px){.hero{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">YourName</div>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="about" class="hero">
+  <div class="intro">
+    <h1>Hi, I'm YourName</h1>
+    <p>Frontend developer & designer. I build responsive web apps and beautiful UI.</p>
+    <p><strong>Skills:</strong> HTML, CSS, JavaScript, React</p>
+    <a class="btn" href="#projects">See Projects</a>
+  </div>
+  <div style="text-align:center">
+    <img src="" alt="Your Photo" style="width:100%;max-width:300px;border-radius:12px;background:#eee;height:220px;object-fit:cover">
+  </div>
+</section>
+
+<section id="projects" class="projects">
+  <h2>Projects</h2>
+  <div class="grid">
+    <div class="card"><h3>Project A</h3><p>Short description. <a href="#">Demo</a> • <a href="#">Code</a></p></div>
+    <div class="card"><h3>Project B</h3><p>Short description. <a href="#">Demo</a></p></div>
+    <div class="card"><h3>Project C</h3><p>Short description. <a href="#">Code</a></p></div>
+  </div>
+</section>
+
+<section id="contact" style="max-width:900px;margin:30px auto;padding:0 16px">
+  <h2>Contact</h2>
+  <form id="contactForm" class="contact-form" onsubmit="return contactSubmit(event)">
+    <label>Name</label>
+    <input id="cname" required>
+    <label>Email</label>
+    <input id="cemail" type="email" required>
+    <label>Message</label>
+    <textarea id="cmsg" rows="4" required></textarea>
+    <button class="btn" type="submit">Send Message</button>
+  </form>
+</section>
+
+<footer>© <span id="year"></span> YourName — Built with ❤️</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+function contactSubmit(e){
+  e.preventDefault();
+  const name=document.getElementById('cname').value.trim();
+  const email=document.getElementById('cemail').value.trim();
+  const msg=document.getElementById('cmsg').value.trim();
+  if(!name||!email||!msg) { alert('Please fill all fields'); return false; }
+  alert('Thanks, ' + name + '! Message received.');
+  e.target.reset();
+  return false;
+}
+</script>
+</body>
+</html>
+
+2) Photography Portfolio (grid/flexbox + media queries)
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photography Portfolio</title>
+<style>
+body{margin:0;font-family:Segoe UI,Arial;background:#111;color:#fff;padding:20px}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.header h1{margin:0}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:1200px;margin:auto}
+.thumb{background:#222;padding:6px;border-radius:8px;overflow:hidden}
+.thumb img{width:100%;height:220px;object-fit:cover;display:block;border-radius:6px;transition:transform .3s}
+.thumb img:hover{transform:scale(1.04)}
+@media(max-width:1000px){.gallery{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.gallery{grid-template-columns:1fr}}
+.caption{font-size:13px;color:#ddd;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="header"><h1>Photographer Name</h1><div>Portfolio • Contact</div></div>
+<section class="gallery" id="gallery">
+  <!-- Replace src with your images -->
+  <div class="thumb"><img src="" alt="photo1"><div class="caption">Mountain</div></div>
+  <div class="thumb"><img src="" alt="photo2"><div class="caption">City</div></div>
+  <div class="thumb"><img src="" alt="photo3"><div class="caption">Portrait</div></div>
+  <div class="thumb"><img src="" alt="photo4"><div class="caption">Nature</div></div>
+  <div class="thumb"><img src="" alt="photo5"><div class="caption">Sea</div></div>
+  <div class="thumb"><img src="" alt="photo6"><div class="caption">Travel</div></div>
+</section>
+</body>
+</html>
+
+3) Restaurant Landing Page (menus, testimonials, CSS animations)
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restaurant Landing</title>
+<style>
+body{margin:0;font-family:Segoe UI,Arial;background:#fff;color:#222}
+.hero{background:linear-gradient(90deg,#ffb347,#ffcc33);padding:40px;text-align:center}
+.hero h1{margin:0 0 8px}
+.container{max-width:1100px;margin:24px auto;padding:0 16px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.item{background:#fff;border-radius:10px;padding:12px;box-shadow:0 6px 18px rgba(0,0,0,.06);transition:transform .25s}
+.item:hover{transform:translateY(-6px)}
+.testimonials{margin-top:22px;display:flex;gap:12px;overflow:auto}
+.testimonial{min-width:240px;background:#f7f7f7;padding:12px;border-radius:8px}
+.reserve{display:flex;gap:8px;margin-top:12px;justify-content:center}
+input,select{padding:8px;border-radius:6px;border:1px solid #ccc}
+.btn{background:#d64242;color:#fff;border:none;padding:10px;border-radius:8px;cursor:pointer}
+@keyframes float {0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+.logo{animation:float 3s ease-in-out infinite}
+</style>
+</head>
+<body>
+<section class="hero">
+  <h1 class="logo">Delish Bites</h1>
+  <p>Fresh • Local • Delicious</p>
+  <div class="reserve">
+    <input placeholder="Date" type="date" id="rdate">
+    <input placeholder="People" type="number" min="1" max="20" id="rpeople">
+    <button class="btn" onclick="reserve()">Reserve</button>
+  </div>
+</section>
+
+<div class="container">
+  <h2>Menu</h2>
+  <div class="menu" id="menu">
+    <div class="item"><h3>Margherita</h3><p>Classic pizza</p><strong>₹299</strong></div>
+    <div class="item"><h3>Pasta Alfredo</h3><p>Creamy pasta</p><strong>₹249</strong></div>
+    <div class="item"><h3>Caesar Salad</h3><p>Fresh greens</p><strong>₹199</strong></div>
+  </div>
+
+  <h2 style="margin-top:26px">Testimonials</h2>
+  <div class="testimonials">
+    <div class="testimonial">"Amazing food!" — Aditi</div>
+    <div class="testimonial">"Great ambience" — Rohit</div>
+    <div class="testimonial">"Will come again" — Sanya</div>
+  </div>
+</div>
+
+<script>
+function reserve(){
+  const d=document.getElementById('rdate').value;
+  const p=document.getElementById('rpeople').value;
+  if(!d||!p) { alert('Select date and number of people'); return; }
+  alert('Reservation for ' + p + ' on ' + d + ' received. We will contact you.');
+}
+</script>
+</body>
+</html>
+
+4) Travel Blog Layout (blog posts, map placeholder, gallery) — HTML + CSS only
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travel Blog</title>
+<style>
+body{margin:0;font-family:Segoe UI,Arial;background:#fafafa;color:#222}
+.header{background:#fff;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.05);display:flex;justify-content:space-between}
+.container{max-width:1100px;margin:20px auto;padding:0 16px}
+.main{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+.post{background:#fff;padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.04);margin-bottom:16px}
+.sidebar .widget{background:#fff;padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.04);margin-bottom:16px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gallery img{width:100%;height:120px;object-fit:cover;border-radius:6px}
+@media(max-width:900px){.main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="header"><h2>WanderNotes</h2><div>Diary • Photos • Tips</div></div>
+<div class="container">
+  <div class="main">
+    <div>
+      <article class="post"><h3>Exploring Leh</h3><p>Short excerpt about the trip. <a href="#">Read more</a></p></article>
+      <article class="post"><h3>Backpacking Kerala</h3><p>Short excerpt. <a href="#">Read more</a></p></article>
+    </div>
+    <aside class="sidebar">
+      <div class="widget">
+        <h4>Map</h4>
+        <div style="height:180px;background:#e6e6e6;border-radius:8px;display:flex;align-items:center;justify-content:center">Map placeholder</div>
+      </div>
+      <div class="widget">
+        <h4>Gallery</h4>
+        <div class="gallery">
+          <img src="" alt=""><img src="" alt=""><img src="" alt="">
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>
+
+5) Tech Startup Homepage (hero, features, contact form)
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Startup Landing</title>
+<style>
+body{margin:0;font-family:Segoe UI,Arial;background:#f5f7fb;color:#111}
+.header{display:flex;justify-content:space-between;padding:16px 24px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.hero{max-width:1200px;margin:30px auto;padding:0 16px;display:flex;gap:20px;align-items:center}
+.hero .copy{flex:1}
+.hero .cta{display:flex;gap:10px;margin-top:14px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:1200px;margin:20px auto;padding:0 16px}
+.card{background:#fff;padding:18px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.contact{max-width:900px;margin:30px auto;padding:0 16px}
+input,textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin-top:8px}
+.btn{background:#0066ff;color:#fff;padding:10px 14px;border-radius:8px;border:none;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="header"><div><strong>Innova</strong></div><nav><a href="#features">Features</a></nav></header>
+
+<section class="hero">
+  <div class="copy">
+    <h1>Build faster. Ship smarter.</h1>
+    <p>Innova helps teams automate deploys and monitor performance.</p>
+    <div class="cta">
+      <button class="btn" onclick="alert('Demo requested')">Request Demo</button>
+      <a href="#contact" class="btn" style="background:#00c48c">Contact Sales</a>
+    </div>
+  </div>
+  <div style="width:420px">
+    <img src="" alt="product screenshot" style="width:100%;border-radius:12px;background:#eaeefb;height:240px;object-fit:cover">
+  </div>
+</section>
+
+<section id="features" class="features">
+  <div class="card"><h3>Auto Deploy</h3><p>One click deploy pipeline</p></div>
+  <div class="card"><h3>Realtime Metrics</h3><p>Live monitoring of resources</p></div>
+  <div class="card"><h3>Integrations</h3><p>Connect your tooling</p></div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact</h2>
+  <form onsubmit="return leadSubmit(event)">
+    <input id="leadName" placeholder="Name" required>
+    <input id="leadEmail" type="email" placeholder="Email" required>
+    <textarea id="leadMsg" rows="4" placeholder="Tell us about your use case" required></textarea>
+    <button class="btn" type="submit">Send</button>
+  </form>
+</section>
+
+<script>
+function leadSubmit(e){
+  e.preventDefault();
+  alert('Thanks! We will reach out soon.');
+  e.target.reset();
+  return false;
+}
+</script>
+</body>
+</html>
+
+6) User Registration Form (JS validation with regex)
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>User Registration</title>
+<style>
+body{font-family:Segoe UI,Arial;padding:30px;background:#f4f7fb}
+.form{max-width:520px;margin:auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+label{display:block;margin-top:12px}
+input{width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;margin-top:6px}
+.btn{margin-top:14px;padding:10px 14px;background:#4caf50;color:#fff;border:none;border-radius:8px;cursor:pointer}
+.error{color:#b00020;font-size:13px;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="form">
+  <h2>Sign Up</h2>
+  <form id="reg" onsubmit="return validateReg(event)">
+    <label>Username</label><input id="uname" required minlength="3">
+    <label>Email</label><input id="uemail" type="email" required>
+    <label>Password</label><input id="upass" type="password" required>
+    <div id="err" class="error"></div>
+    <button class="btn" type="submit">Register</button>
+  </form>
+</div>
+
+<script>
+function validateReg(e){
+  e.preventDefault();
+  const u=document.getElementById('uname').value.trim();
+  const email=document.getElementById('uemail').value.trim();
+  const pass=document.getElementById('upass').value;
+  const err=document.getElementById('err');
+  err.textContent='';
+
+  const emailRe=/^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+  const passRe=/^(?=.*[A-Za-z])(?=.*\d)(?=.{6,})/;
+
+  if(u.length<3){ err.textContent='Username must be at least 3 characters'; return false; }
+  if(!emailRe.test(email)){ err.textContent='Invalid email'; return false; }
+  if(!passRe.test(pass)){ err.textContent='Password must be 6+ char, include letters and numbers'; return false; }
+
+  alert('Registration successful for ' + u);
+  e.target.reset();
+  return false;
+}
+</script>
+</body>
+</html>
+
+7) Login Authentication Page (checks empty fields + format)
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login</title>
+<style>
+body{font-family:Segoe UI,Arial;background:#eef3ff;padding:40px}
+.card{max-width:420px;margin:auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+input{width:100%;padding:10px;margin-top:10px;border:1px solid #ccc;border-radius:6px}
+.btn{margin-top:12px;padding:10px;border:none;border-radius:8px;background:#2b6ef6;color:#fff;cursor:pointer}
+.err{color:#b00020;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="card">
+  <h3>Login</h3>
+  <form onsubmit="return login(event)">
+    <input id="lemail" type="email" placeholder="Email" required>
+    <input id="lpass" type="password" placeholder="Password" required>
+    <div id="lerr" class="err"></div>
+    <button class="btn" type="submit">Login</button>
+  </form>
+</div>
+
+<script>
+function login(e){
+  e.preventDefault();
+  const email=document.getElementById('lemail').value.trim();
+  const pass=document.getElementById('lpass').value;
+  const err=document.getElementById('lerr');
+  err.textContent='';
+
+  if(!email || !pass){ err.textContent='All fields are required'; return false; }
+  const emailRe=/^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+  if(!emailRe.test(email)){ err.textContent='Enter a valid email'; return false; }
+  // NOTE: real authentication requires server. This is client-side mock.
+  if(email==='user@example.com' && pass==='pass123'){ alert('Login success'); } else { err.textContent='Invalid credentials (client-side mock)'; }
+  return false;
+}
+</script>
+</body>
+</html>
+
+8) Feedback Form with Validation (name, rating 1–5, comments)
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feedback</title>
+<style>
+body{font-family:Segoe UI,Arial;padding:28px;background:#f9fbff}
+.form{max-width:640px;margin:auto;background:#fff;padding:18px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.05)}
+label{display:block;margin-top:12px}
+select,input,textarea{width:100%;padding:10px;border-radius:6px;border:1px solid #ddd;margin-top:6px}
+.btn{margin-top:12px;padding:10px;background:#ff6b6b;color:#fff;border:none;border-radius:8px;cursor:pointer}
+.err{color:#b00020;font-size:13px;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="form">
+  <h2>Feedback</h2>
+  <form onsubmit="return submitFeedback(event)">
+    <label>Name</label><input id="fname" required>
+    <label>Rating (1-5)</label>
+    <select id="frating" required>
+      <option value="">Select rating</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+    </select>
+    <label>Comments</label><textarea id="fcomm" rows="4" required></textarea>
+    <div id="ferr" class="err"></div>
+    <button class="btn" type="submit">Submit Feedback</button>
+  </form>
+</div>
+
+<script>
+function submitFeedback(e){
+  e.preventDefault();
+  const name=document.getElementById('fname').value.trim();
+  const rating=document.getElementById('frating').value;
+  const comm=document.getElementById('fcomm').value.trim();
+  const ferr=document.getElementById('ferr');
+  ferr.textContent='';
+
+  if(!name || !rating || !comm){ ferr.textContent='All fields are required'; return false; }
+  const r=Number(rating);
+  if(isNaN(r) || r<1 || r>5){ ferr.textContent='Rating must be between 1 and 5'; return false; }
+
+  alert('Thank you for your feedback, ' + name + '!');
+  e.target.reset();
+  return false;
+}
+</script>
+</body>
+</html>
+
+9) Event Registration Form (validates phone, email, date)
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Event Registration</title>
+<style>
+body{font-family:Segoe UI,Arial;background:#f3f7ff;padding:28px}
+.card{max-width:640px;margin:auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.05)}
+input,select{width:100%;padding:10px;border-radius:6px;border:1px solid #ddd;margin-top:8px}
+.btn{margin-top:12px;padding:10px;background:#3b82f6;color:#fff;border:none;border-radius:8px;cursor:pointer}
+.err{color:#b00020;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>Event Signup</h2>
+  <form onsubmit="return registerEvent(event)">
+    <label>Full Name</label><input id="ename" required>
+    <label>Email</label><input id="eemail" type="email" required>
+    <label>Phone</label><input id="ephone" required placeholder="10-digit mobile">
+    <label>Event Date</label><input id="edate" type="date" required>
+    <div id="eerr" class="err"></div>
+    <button class="btn" type="submit">Register</button>
+  </form>
+</div>
+
+<script>
+function registerEvent(e){
+  e.preventDefault();
+  const name=document.getElementById('ename').value.trim();
+  const email=document.getElementById('eemail').value.trim();
+  const phone=document.getElementById('ephone').value.trim();
+  const date=document.getElementById('edate').value;
+  const err=document.getElementById('eerr');
+  err.textContent='';
+
+  const phoneRe=/^[6-9]\d{9}$/;
+  const emailRe=/^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+
+  if(!name || !email || !phone || !date){ err.textContent='All fields required'; return false; }
+  if(!emailRe.test(email)){ err.textContent='Invalid email'; return false; }
+  if(!phoneRe.test(phone)){ err.textContent='Invalid phone number'; return false; }
+  const selected = new Date(date);
+  const today = new Date(); today.setHours(0,0,0,0);
+  if(selected < today){ err.textContent='Event date must be today or later'; return false; }
+
+  alert('You are registered for ' + date + '. Thank you, ' + name + '!');
+  e.target.reset();
+  return false;
+}
+</script>
+</body>
+</html>
+
+10) Subscription Form with Regex (newsletter email validation + dynamic messages)
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Subscribe</title>
+<style>
+body{font-family:Segoe UI,Arial;background:#fff7f3;padding:40px}
+.box{max-width:520px;margin:auto;background:#fff;padding:18px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.04)}
+input{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px}
+.btn{margin-top:10px;padding:10px;background:#ff7a59;border:none;color:#fff;border-radius:8px;cursor:pointer}
+.msg{margin-top:12px;font-size:14px}
+.success{color:green}.fail{color:#b00020}
+</style>
+</head>
+<body>
+<div class="box">
+  <h3>Newsletter</h3>
+  <form id="subForm" onsubmit="return subscribe(event)">
+    <input id="semail" type="email" placeholder="your@email.com" required>
+    <button class="btn" type="submit">Subscribe</button>
+  </form>
+  <div id="smsg" class="msg"></div>
+</div>
+
+<script>
+function subscribe(e){
+  e.preventDefault();
+  const email=document.getElementById('semail').value.trim();
+  const msg=document.getElementById('smsg');
+  msg.textContent='';
+
+  const re=/^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+  if(!re.test(email)){ msg.textContent='Please enter a valid email'; msg.className='msg fail'; return false; }
+
+  // mimic async success
+  msg.textContent='Subscribed successfully — check your inbox!';
+  msg.className='msg success';
+  e.target.reset();
+  return false;
+}
+</script>
+</body>
+</html>
+
+1) To-Do List Application (add · edit · delete · mark complete · localStorage)
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>To-Do List</title>
+<style>
+  :root{--bg:#f6f8ff;--card:#fff;--accent:#5b8df9;--done:#d1ffd6}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Segoe UI,Arial;background:var(--bg);display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
+  .app{width:100%;max-width:720px;background:var(--card);padding:20px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+  h1{margin:0 0 12px}
+  form{display:flex;gap:8px}
+  input[type="text"]{flex:1;padding:10px;border-radius:8px;border:1px solid #ddd}
+  button{padding:10px 14px;border:none;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer}
+  ul{list-style:none;padding:0;margin:18px 0 0}
+  li{display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;border:1px solid #eee;margin-bottom:8px;background:#fff}
+  li.done{background:var(--done);text-decoration:line-through;color:#444}
+  .actions{margin-left:auto;display:flex;gap:8px}
+  .icon-btn{background:#eee;border:none;padding:6px 8px;border-radius:6px;cursor:pointer}
+  .small{font-size:0.9rem;color:#666}
+</style>
+</head>
+<body>
+  <div class="app">
+    <h1>To-Do List</h1>
+    <form id="taskForm">
+      <input id="taskInput" type="text" placeholder="Add a new task..." required maxlength="200" />
+      <button type="submit">Add</button>
+    </form>
+    <p class="small">Double-click a task to edit it.</p>
+    <ul id="taskList"></ul>
+  </div>
+
+<script>
+  const form = document.getElementById('taskForm');
+  const input = document.getElementById('taskInput');
+  const list = document.getElementById('taskList');
+  const STORAGE_KEY = 'todo.tasks';
+
+  let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+  function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); }
+
+  function render() {
+    list.innerHTML = '';
+    if(tasks.length === 0){
+      const li = document.createElement('li');
+      li.textContent = 'No tasks yet — add one above!';
+      li.style.background = 'transparent';
+      li.style.border = 'none';
+      li.style.color = '#666';
+      list.appendChild(li);
+      return;
+    }
+    tasks.forEach(task => {
+      const li = document.createElement('li');
+      li.dataset.id = task.id;
+      if(task.done) li.classList.add('done');
+
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = task.done;
+      checkbox.addEventListener('change', () => toggleDone(task.id));
+
+      const span = document.createElement('span');
+      span.textContent = task.text;
+      span.style.userSelect = 'none';
+      span.style.cursor = 'pointer';
+      span.addEventListener('dblclick', () => startEdit(task.id, span));
+
+      const actions = document.createElement('div');
+      actions.className = 'actions';
+
+      const editBtn = document.createElement('button');
+      editBtn.className = 'icon-btn';
+      editBtn.textContent = '✏️';
+      editBtn.title = 'Edit';
+      editBtn.addEventListener('click', () => startEdit(task.id, span));
+
+      const delBtn = document.createElement('button');
+      delBtn.className = 'icon-btn';
+      delBtn.textContent = '🗑️';
+      delBtn.title = 'Delete';
+      delBtn.addEventListener('click', () => deleteTask(task.id));
+
+      actions.appendChild(editBtn);
+      actions.appendChild(delBtn);
+
+      li.appendChild(checkbox);
+      li.appendChild(span);
+      li.appendChild(actions);
+
+      list.appendChild(li);
+    });
+  }
+
+  function addTask(text){
+    const task = { id: Date.now().toString(), text: text.trim(), done: false };
+    tasks.unshift(task);
+    save();
+    render();
+  }
+
+  function deleteTask(id){
+    tasks = tasks.filter(t => t.id !== id);
+    save();
+    render();
+  }
+
+  function toggleDone(id){
+    tasks = tasks.map(t => t.id === id ? {...t, done: !t.done} : t);
+    save();
+    render();
+  }
+
+  function startEdit(id, span){
+    const current = tasks.find(t => t.id === id);
+    if(!current) return;
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.value = current.text;
+    input.style.flex = '1';
+    input.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter') finishEdit();
+      if(e.key === 'Escape') render();
+    });
+    input.addEventListener('blur', finishEdit);
+    span.replaceWith(input);
+    input.focus();
+
+    function finishEdit(){
+      const v = input.value.trim();
+      if(v) {
+        tasks = tasks.map(t => t.id === id ? {...t, text: v} : t);
+      }
+      save();
+      render();
+    }
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = input.value.trim();
+    if(val) addTask(val);
+    input.value = '';
+    input.focus();
+  });
+
+  // initial render
+  render();
+</script>
+</body>
+</html>
+
+2) Simple Calculator (clean UI — basic arithmetic)
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Simple Calculator</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:Segoe UI,Arial;background:linear-gradient(135deg,#f3f7ff,#fef6f0);display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:20px}
+  .calc{width:320px;background:#111;padding:18px;border-radius:16px;color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+  .display{background:#000;color:#0f0;padding:12px;border-radius:8px;text-align:right;font-size:2rem;overflow:auto}
+  .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+  button{padding:14px;border-radius:10px;border:none;font-size:1.1rem;cursor:pointer;background:#333;color:#fff}
+  button.op{background:#ff9f1c}
+  button.equal{background:#2ecc71;color:#042}
+  button.clear{background:#e74c3c}
+  button:active{transform:scale(.98)}
+</style>
+</head>
+<body>
+  <div class="calc">
+    <div id="display" class="display">0</div>
+    <div class="keys">
+      <button class="clear">C</button>
+      <button data-val="/">/</button>
+      <button data-val="*">*</button>
+      <button data-val="-">-</button>
+      <button data-val="7">7</button>
+      <button data-val="8">8</button>
+      <button data-val="9">9</button>
+      <button data-val="+">+</button>
+      <button data-val="4">4</button>
+      <button data-val="5">5</button>
+      <button data-val="6">6</button>
+      <button class="equal">=</button>
+      <button data-val="1">1</button>
+      <button data-val="2">2</button>
+      <button data-val="3">3</button>
+      <button data-val="0" style="grid-column:span 2">0</button>
+      <button data-val=".">.</button>
+    </div>
+  </div>
+
+<script>
+  const display = document.getElementById('display');
+  let expr = '';
+
+  function update(){
+    display.textContent = expr === '' ? '0' : expr;
+  }
+
+  document.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click', () => {
+      const v = btn.dataset.val;
+      if(btn.classList.contains('clear')){
+        expr = '';
+        update();
+        return;
+      }
+      if(btn.classList.contains('equal')){
+        if(!expr) return;
+        // basic sanitation: allow digits, operators, parentheses and dot only
+        if(!/^[0-9+\-*/().\s]+$/.test(expr)) { display.textContent = 'Error'; expr = ''; return; }
+        try {
+          // Using Function for evaluation (similar to eval). In production, use a proper parser.
+          const result = Function('"use strict"; return (' + expr + ')')();
+          expr = (result === Infinity || result === -Infinity || Number.isNaN(result)) ? 'Error' : String(result);
+        } catch(e) {
+          expr = 'Error';
+        }
+        update();
+        return;
+      }
+      // Append value (prevent two operators in a row)
+      if(/[+\-*/]/.test(v) && /[+\-*/]$/.test(expr)) {
+        expr = expr.slice(0, -1) + v;
+      } else {
+        expr += v;
+      }
+      update();
+    });
+  });
+  update();
+</script>
+</body>
+</html>
+
+3) Digital Clock (updates every second)
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Digital Clock</title>
+<style>
+  body{font-family:Segoe UI,Arial;background:linear-gradient(135deg,#fff,#e8f0ff);display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}
+  .clock{background:#111;color:#0f0;padding:28px;border-radius:16px;font-size:3rem;box-shadow:0 14px 40px rgba(0,0,0,.2);text-align:center}
+  .date{font-size:1rem;color:#bfe7b3;margin-top:8px}
+</style>
+</head>
+<body>
+  <div class="clock" id="clock">
+    <div id="time">00:00:00</div>
+    <div class="date" id="date">Loading...</div>
+  </div>
+
+<script>
+  function two(n){ return n < 10 ? '0'+n : n; }
+  function updateClock(){
+    const d = new Date();
+    const h = two(d.getHours()), m = two(d.getMinutes()), s = two(d.getSeconds());
+    document.getElementById('time').textContent = `${h}:${m}:${s}`;
+    const opt = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' };
+    document.getElementById('date').textContent = d.toLocaleDateString(undefined, opt);
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+</script>
+</body>
+</html>
+
+4) Theme Switcher (light / dark toggle, persists choice)
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Theme Switcher</title>
+<style>
+  :root{
+    --bg-light:#f7fafc;--card-light:#fff;--text-light:#111;
+    --bg-dark:#0b1220;--card-dark:#071025;--text-dark:#e6eef8;
+    --accent:#5b8df9;
+  }
+  body{font-family:Segoe UI,Arial;margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;background:var(--bg);color:var(--text)}
+  .wrap{width:100%;max-width:720px;background:var(--card);padding:20px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.12);text-align:center}
+  .toggle{margin-top:14px;padding:10px 14px;border-radius:8px;border:none;background:var(--accent);color:#fff;cursor:pointer}
+  /* theme variables controlled by class on documentElement */
+  html.light{--bg:var(--bg-light);--card:var(--card-light);--text:var(--text-light)}
+  html.dark{--bg:var(--bg-dark);--card:var(--card-dark);--text:var(--text-dark)}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h2>Theme Switcher</h2>
+    <p id="label">Current theme: <strong id="themeName">light</strong></p>
+    <button id="toggle" class="toggle">Toggle Theme</button>
+  </div>
+
+<script>
+  const KEY = 'pref.theme';
+  const html = document.documentElement;
+  const themeNameEl = document.getElementById('themeName');
+
+  function applyTheme(t){
+    html.classList.remove('light','dark');
+    html.classList.add(t);
+    themeNameEl.textContent = t;
+    localStorage.setItem(KEY, t);
+  }
+
+  // initialize from storage / prefers-color-scheme fallback
+  const saved = localStorage.getItem(KEY);
+  if(saved){
+    applyTheme(saved);
+  } else {
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(prefersDark ? 'dark' : 'light');
+  }
+
+  document.getElementById('toggle').addEventListener('click', () => {
+    const current = html.classList.contains('dark') ? 'dark' : 'light';
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  });
+</script>
+</body>
+</html>
+
+1) Image Slider with jQuery (fade + slide effects)
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>jQuery Image Slider</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+  body{font-family:Segoe UI,Arial;background:#f4f6f9;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}
+  .slider{width:900px;max-width:95%;position:relative;overflow:hidden;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+  .slides{position:relative;height:450px}
+  .slide{position:absolute;top:0;left:0;width:100%;height:100%;display:none}
+  .slide img{width:100%;height:100%;object-fit:cover;display:block}
+  .nav{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px}
+  .dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.6);cursor:pointer;border:2px solid rgba(0,0,0,.15)}
+  .dot.active{background:#fff;border-color:#333}
+  .controls{position:absolute;top:50%;transform:translateY(-50%);width:100%;display:flex;justify-content:space-between;padding:0 12px}
+  .arrow{background:rgba(0,0,0,.4);color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+</style>
+</head>
+<body>
+  <div class="slider" id="slider">
+    <div class="slides">
+      <div class="slide"><img src="https://picsum.photos/id/1011/1200/600" alt=""></div>
+      <div class="slide"><img src="https://picsum.photos/id/1015/1200/600" alt=""></div>
+      <div class="slide"><img src="https://picsum.photos/id/1020/1200/600" alt=""></div>
+      <div class="slide"><img src="https://picsum.photos/id/1035/1200/600" alt=""></div>
+    </div>
+
+    <div class="controls">
+      <button class="arrow" id="prev">&lt;</button>
+      <button class="arrow" id="next">&gt;</button>
+    </div>
+
+    <div class="nav" id="navDots"></div>
+  </div>
+
+<script>
+$(function(){
+  const $slides = $('.slide');
+  const $nav = $('#navDots');
+  let idx = 0;
+  const count = $slides.length;
+  let timer = null;
+  const interval = 3500; // ms
+
+  // create dots
+  for(let i=0;i<count;i++){ $nav.append('<div class="dot" data-i="'+i+'"></div>'); }
+  const $dots = $('.dot');
+
+  function show(newIdx, animation='fade'){
+    if(newIdx === idx) return;
+    const $current = $slides.eq(idx);
+    const $next = $slides.eq(newIdx);
+
+    // two animation examples: fade (crossfade) or slide (left)
+    if(animation === 'slide') {
+      // slide left or right
+      const dir = newIdx > idx ? 1 : -1;
+      $next.css({display:'block', left: (100*dir)+'%'}).animate({left:'0%'},400);
+      $current.animate({left:(-100*dir)+'%'},400,function(){ $(this).hide().css({left:0}); });
+    } else {
+      // default crossfade
+      $current.stop(true,true).fadeOut(400);
+      $next.stop(true,true).fadeIn(400);
+    }
+    $dots.removeClass('active').eq(newIdx).addClass('active');
+    idx = newIdx;
+  }
+
+  function next(animation='fade'){ show((idx+1) % count, animation); }
+  function prev(animation='fade'){ show((idx-1+count) % count, animation); }
+
+  // initial
+  $slides.hide().eq(0).show();
+  $dots.eq(0).addClass('active');
+
+  // auto-play
+  function start(){ timer = setInterval(()=> next('fade'), interval); }
+  function stop(){ clearInterval(timer); timer = null; }
+  start();
+
+  // interactions
+  $('#next').on('click', ()=>{ stop(); next('slide'); start(); });
+  $('#prev').on('click', ()=>{ stop(); prev('slide'); start(); });
+  $nav.on('click', '.dot', function(){ stop(); show(Number($(this).data('i')),'slide'); start(); });
+  $('#slider').on('mouseenter', stop).on('mouseleave', start);
+});
+</script>
+</body>
+</html>
+
+2) Photo Gallery with Filter (filter by category using jQuery)
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>jQuery Photo Gallery with Filter</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+  body{font-family:Segoe UI,Arial;background:#fafafa;padding:30px;margin:0}
+  .wrap{max-width:1100px;margin:0 auto}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .filters button{padding:8px 12px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer}
+  .filters button.active{background:#5b8df9;color:#fff;border-color:transparent}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  .card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.06);cursor:pointer}
+  .card img{width:100%;height:160px;object-fit:cover;display:block}
+  .tag{padding:10px;font-size:14px;color:#555}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h2>Photo Gallery — Filter by Category</h2>
+    <div class="filters" id="filters">
+      <button data-cat="all" class="active">All</button>
+      <button data-cat="nature">Nature</button>
+      <button data-cat="city">City</button>
+      <button data-cat="people">People</button>
+      <button data-cat="animals">Animals</button>
+    </div>
+
+    <div class="grid" id="grid">
+      <div class="card" data-cat="nature"><img src="https://picsum.photos/id/1011/600/400"><div class="tag">Nature</div></div>
+      <div class="card" data-cat="city"><img src="https://picsum.photos/id/1016/600/400"><div class="tag">City</div></div>
+      <div class="card" data-cat="people"><img src="https://picsum.photos/id/1005/600/400"><div class="tag">People</div></div>
+      <div class="card" data-cat="animals"><img src="https://picsum.photos/id/237/600/400"><div class="tag">Animals</div></div>
+      <div class="card" data-cat="nature"><img src="https://picsum.photos/id/1025/600/400"><div class="tag">Nature</div></div>
+      <div class="card" data-cat="city"><img src="https://picsum.photos/id/1012/600/400"><div class="tag">City</div></div>
+      <div class="card" data-cat="people"><img src="https://picsum.photos/id/1006/600/400"><div class="tag">People</div></div>
+      <div class="card" data-cat="animals"><img src="https://picsum.photos/id/1024/600/400"><div class="tag">Animals</div></div>
+    </div>
+  </div>
+
+<script>
+$(function(){
+  $('#filters').on('click','button',function(){
+    const cat = $(this).data('cat');
+    $('#filters button').removeClass('active');
+    $(this).addClass('active');
+
+    if(cat === 'all'){
+      $('#grid .card').fadeIn(250).removeClass('hidden');
+    } else {
+      $('#grid .card').each(function(){
+        const mine = $(this).data('cat') === cat;
+        if(mine) $(this).fadeIn(250).removeClass('hidden'); else $(this).fadeOut(180).addClass('hidden');
+      });
+    }
+  });
+
+  // optional: clicking an image opens it in a simple light preview
+  $('#grid').on('click','.card',function(){
+    const src = $(this).find('img').attr('src');
+    const overlay = $('<div>').css({position:'fixed',inset:0,background:'rgba(0,0,0,.85)',display:'flex',alignItems:'center',justifyContent:'center',zIndex:9999});
+    const img = $('<img>').attr('src',src).css({maxWidth:'95%',maxHeight:'90%',boxShadow:'0 8px 30px rgba(0,0,0,.6)'});
+    overlay.append(img).appendTo('body').on('click',function(){ overlay.remove(); });
+    $(document).on('keydown.overlay', function(e){ if(e.key === 'Escape') { overlay.remove(); $(document).off('keydown.overlay'); }});
+  });
+});
+</script>
+</body>
+</html>
+
+3) Accordion Menu (FAQ style, toggle with jQuery)
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>jQuery Accordion FAQ</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+  body{font-family:Segoe UI,Arial;background:#f9fbff;padding:30px;margin:0}
+  .wrap{max-width:800px;margin:0 auto}
+  .accordion .item{background:#fff;border-radius:10px;margin-bottom:10px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.06)}
+  .accordion .head{padding:16px;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+  .accordion .head h3{margin:0;font-size:1rem}
+  .accordion .body{padding:0 16px 16px;display:none;color:#333}
+  .accordion .head .chev{transition:transform .2s}
+  .accordion .item.open .head .chev{transform:rotate(180deg)}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h2>FAQ — Accordion</h2>
+    <div class="accordion" id="faq">
+      <div class="item">
+        <div class="head"><h3>What are the campus hours?</h3><span class="chev">▾</span></div>
+        <div class="body"><p>Campus is open from 8:00 AM to 8:00 PM on weekdays.</p></div>
+      </div>
+      <div class="item">
+        <div class="head"><h3>How do I apply for scholarships?</h3><span class="chev">▾</span></div>
+        <div class="body"><p>Visit the scholarships page under Admissions and follow the application steps.</p></div>
+      </div>
+      <div class="item">
+        <div class="head"><h3>Where can I find the library timings?</h3><span class="chev">▾</span></div>
+        <div class="body"><p>The library timings are available on the student portal and are typically 9:00 AM – 7:00 PM.</p></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+$(function(){
+  // only one open at a time – change behaviour if you want multiple open
+  $('#faq').on('click', '.head', function(){
+    const $item = $(this).closest('.item');
+    if($item.hasClass('open')) {
+      $item.removeClass('open').find('.body').slideUp(220);
+    } else {
+      $('#faq .item.open').removeClass('open').find('.body').slideUp(220);
+      $item.addClass('open').find('.body').slideDown(240);
+    }
+  });
+
+  // open the first by default
+  $('#faq .item').first().addClass('open').find('.body').show();
+});
+</script>
+</body>
+</html>
+
+4) Interactive Navigation Menu (dropdown / hover + click)
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Interactive Nav Menu (jQuery)</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+  body{margin:0;font-family:Segoe UI,Arial;background:#f2f6fb}
+  .nav{background:#003366;color:#fff;padding:12px 20px}
+  .nav .container{display:flex;align-items:center;gap:20px;max-width:1100px;margin:0 auto}
+  .menu{display:flex;gap:12px;align-items:center}
+  .menu-item{position:relative}
+  .menu-item > a{color:#fff;text-decoration:none;padding:8px 10px;display:inline-block}
+  .dropdown{position:absolute;top:100%;left:0;background:#fff;color:#111;min-width:180px;border-radius:8px;padding:8px;border:1px solid rgba(0,0,0,.08);display:none;box-shadow:0 12px 30px rgba(0,0,0,.08);z-index:1000}
+  .dropdown a{display:block;padding:8px 10px;color:#111;text-decoration:none;border-radius:6px}
+  .dropdown a:hover{background:#f1f5ff}
+  /* mobile */
+  @media(max-width:720px){ .menu{display:none} .hamb{display:block} }
+  .hamb{display:none;margin-left:auto;background:#fff;color:#003366;padding:8px;border-radius:6px;border:none;cursor:pointer}
+  .mobile-menu{display:none;background:#fff;padding:8px;border-radius:8px;position:absolute;top:56px;right:20px;width:220px;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+  .mobile-menu a{display:block;padding:8px 10px;color:#111;text-decoration:none}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <div class="brand"><strong>CollegeSite</strong></div>
+      <div class="menu" id="menu">
+        <div class="menu-item"><a href="#">Home</a></div>
+        <div class="menu-item"><a href="#">Departments ▾</a>
+          <div class="dropdown">
+            <a href="#">CSE</a>
+            <a href="#">ECE</a>
+            <a href="#">Mechanical</a>
+            <a href="#">Civil</a>
+          </div>
+        </div>
+        <div class="menu-item"><a href="#">Admissions ▾</a>
+          <div class="dropdown">
+            <a href="#">Undergrad</a>
+            <a href="#">Postgrad</a>
+            <a href="#">Scholarships</a>
+          </div>
+        </div>
+        <div class="menu-item"><a href="#">Contact</a></div>
+      </div>
+
+      <button class="hamb" id="hamb">☰</button>
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#">Home</a>
+        <a href="#">Departments</a>
+        <a href="#">Admissions</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+<script>
+$(function(){
+  // show dropdown on hover (desktop)
+  $('.menu-item').hover(function(){
+    $(this).children('.dropdown').stop(true,true).slideDown(180);
+  }, function(){
+    $(this).children('.dropdown').stop(true,true).slideUp(160);
+  });
+
+  // accessible toggle on click
+  $('.menu-item > a').on('click', function(e){
+    const $dd = $(this).siblings('.dropdown');
+    if($dd.length){
+      e.preventDefault();
+      $dd.stop(true,true).slideToggle(200);
+    }
+  });
+
+  // mobile hamburger
+  $('#hamb').on('click', function(){
+    $('#mobileMenu').stop(true,true).slideToggle(200);
+  });
+
+  // close dropdowns on outside click
+  $(document).on('click', function(e){
+    if(!$(e.target).closest('.menu-item').length){
+      $('.dropdown').slideUp(160);
+    }
+  });
+});
+</script>
+</body>
+</html>
+
+5) Lightbox Image Viewer (click to open overlay, keyboard support)
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>jQuery Lightbox Viewer</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+  body{font-family:Segoe UI,Arial;background:#f7f9fc;padding:30px;margin:0}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;max-width:1000px;margin:0 auto}
+  .thumb{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.06);cursor:pointer}
+  .thumb img{width:100%;height:140px;object-fit:cover;display:block}
+  /* lightbox */
+  .lb-overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:9999;opacity:0;visibility:hidden;transition:opacity .2s}
+  .lb-overlay.open{opacity:1;visibility:visible}
+  .lb-img{max-width:92%;max-height:86%;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+  .lb-close{position:fixed;top:18px;right:18px;color:#fff;background:rgba(0,0,0,.4);border:none;padding:8px 10px;border-radius:6px;cursor:pointer}
+  .lb-nav{position:fixed;left:20px;right:20px;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;pointer-events:none}
+  .lb-nav button{pointer-events:auto;background:rgba(255,255,255,.12);border:none;color:#fff;padding:8px 12px;border-radius:6px;cursor:pointer}
+</style>
+</head>
+<body>
+  <h2 style="text-align:center">Lightbox Image Viewer</h2>
+  <div class="gallery" id="gallery">
+    <div class="thumb"><img src="https://picsum.photos/id/1011/800/500" alt=""></div>
+    <div class="thumb"><img src="https://picsum.photos/id/1015/800/500" alt=""></div>
+    <div class="thumb"><img src="https://picsum.photos/id/1020/800/500" alt=""></div>
+    <div class="thumb"><img src="https://picsum.photos/id/1035/800/500" alt=""></div>
+    <div class="thumb"><img src="https://picsum.photos/id/1041/800/500" alt=""></div>
+    <div class="thumb"><img src="https://picsum.photos/id/1050/800/500" alt=""></div>
+  </div>
+
+  <!-- Lightbox elements -->
+  <div class="lb-overlay" id="lightbox">
+    <button class="lb-close" id="lbClose">✕</button>
+    <div class="lb-nav">
+      <button id="lbPrev">‹</button>
+      <button id="lbNext">›</button>
+    </div>
+    <img class="lb-img" id="lbImage" src="" alt="">
+  </div>
+
+<script>
+$(function(){
+  const $thumbs = $('#gallery .thumb img');
+  const $overlay = $('#lightbox');
+  const $lbImg = $('#lbImage');
+  let idx = 0;
+  const sources = $thumbs.map(function(){ return $(this).attr('src'); }).get();
+
+  function openAt(i){
+    idx = (i + sources.length) % sources.length;
+    $lbImg.attr('src', sources[idx]);
+    $overlay.addClass('open');
+  }
+  function closeLB(){ $overlay.removeClass('open'); }
+  function next(){ openAt(idx+1); }
+  function prev(){ openAt(idx-1); }
+
+  $thumbs.on('click', function(){ openAt($thumbs.index(this)); });
+
+  $('#lbClose').on('click', closeLB);
+  $('#lbNext').on('click', next);
+  $('#lbPrev').on('click', prev);
+
+  // keyboard navigation
+  $(document).on('keydown', function(e){
+    if(!$overlay.hasClass('open')) return;
+    if(e.key === 'Escape') closeLB();
+    if(e.key === 'ArrowRight') next();
+    if(e.key === 'ArrowLeft') prev();
+  });
+
+  // click overlay to close when clicking outside image
+  $overlay.on('click', function(e){
+    if(e.target === this) closeLB();
+  });
+});
+</script>
+</body>
+</html>
+
+1) MongoDB Integration for Users — user CRUD (name, email, bio)
+
+Files: index.js only
+
+// index.js  — Users API (Express + MongoDB)
+const express = require('express');
+const { MongoClient, ObjectId } = require('mongodb');
+
+const MONGO_URL = process.env.MONGO_URL || 'mongodb://localhost:27017';
+const DB_NAME = 'appdb';
+const PORT = process.env.PORT || 3000;
+
+async function main() {
+  const client = new MongoClient(MONGO_URL);
+  await client.connect();
+  console.log('Connected to MongoDB');
+  const db = client.db(DB_NAME);
+  const users = db.collection('users');
+
+  const app = express();
+  app.use(express.json());
+
+  // GET /users
+  app.get('/users', async (req, res) => {
+    const docs = await users.find().toArray();
+    res.json(docs);
+  });
+
+  // GET /users/:id
+  app.get('/users/:id', async (req, res) => {
+    try {
+      const u = await users.findOne({ _id: new ObjectId(req.params.id) });
+      if (!u) return res.status(404).json({ error: 'User not found' });
+      res.json(u);
+    } catch(err){ res.status(400).json({ error: 'Invalid id' }); }
+  });
+
+  // POST /users
+  app.post('/users', async (req, res) => {
+    const { name, email, bio } = req.body;
+    if (!name || !email) return res.status(400).json({ error: 'name and email required' });
+    // simple unique email check
+    const exists = await users.findOne({ email });
+    if (exists) return res.status(409).json({ error: 'Email already used' });
+    const r = await users.insertOne({ name, email, bio: bio ?? '' });
+    res.status(201).json({ id: r.insertedId, name, email, bio: bio ?? '' });
+  });
+
+  // PUT /users/:id (partial allowed)
+  app.put('/users/:id', async (req, res) => {
+    try {
+      const id = new ObjectId(req.params.id);
+      const { name, email, bio } = req.body;
+      if (email) {
+        const dup = await users.findOne({ email, _id: { $ne: id } });
+        if (dup) return res.status(409).json({ error: 'Email already used' });
+      }
+      const result = await users.findOneAndUpdate(
+        { _id: id },
+        { $set: { ...(name !== undefined && { name }), ...(email !== undefined && { email }), ...(bio !== undefined && { bio }) } },
+        { returnDocument: 'after' }
+      );
+      if (!result.value) return res.status(404).json({ error: 'User not found' });
+      res.json(result.value);
+    } catch(err){ res.status(400).json({ error: 'Invalid id or data' }); }
+  });
+
+  // DELETE /users/:id
+  app.delete('/users/:id', async (req, res) => {
+    try {
+      const r = await users.deleteOne({ _id: new ObjectId(req.params.id) });
+      if (r.deletedCount === 0) return res.status(404).json({ error: 'User not found' });
+      res.json({ deleted: req.params.id });
+    } catch(err){ res.status(400).json({ error: 'Invalid id' }); }
+  });
+
+  app.listen(PORT, () => console.log(`Users API listening ${PORT}`));
+}
+
+main().catch(err => { console.error(err); process.exit(1); });
+
+
+Install & run
+
+npm init -y
+npm i express mongodb
+node index.js
+
+2) Bookstore CRUD App — (title, author, genre, stock)
+
+Files: index.js only
+
+// index.js  — Bookstore API
+const express = require('express');
+const { MongoClient, ObjectId } = require('mongodb');
+
+const MONGO_URL = process.env.MONGO_URL || 'mongodb://localhost:27017';
+const DB = 'bookstore';
+const PORT = process.env.PORT || 3001;
+
+async function start(){
+  const client = new MongoClient(MONGO_URL);
+  await client.connect();
+  console.log('Mongo connected');
+  const db = client.db(DB);
+  const books = db.collection('books');
+  const app = express();
+  app.use(express.json());
+
+  // GET /books  (optional ?genre=... & ?q=title)
+  app.get('/books', async (req,res) => {
+    const filter = {};
+    if (req.query.genre) filter.genre = req.query.genre;
+    if (req.query.q) filter.title = { $regex: req.query.q, $options: 'i' };
+    const list = await books.find(filter).toArray();
+    res.json(list);
+  });
+
+  // GET /books/:id
+  app.get('/books/:id', async (req,res) => {
+    try {
+      const b = await books.findOne({ _id: new ObjectId(req.params.id) });
+      if(!b) return res.status(404).json({ error: 'Book not found' });
+      res.json(b);
+    } catch { res.status(400).json({ error: 'Invalid id' }); }
+  });
+
+  // POST /books
+  app.post('/books', async (req,res) => {
+    const { title, author, genre, stock } = req.body;
+    if(!title || !author) return res.status(400).json({ error: 'title and author required' });
+    const r = await books.insertOne({ title, author, genre: genre ?? 'Unknown', stock: Number(stock) || 0 });
+    res.status(201).json({ id: r.insertedId });
+  });
+
+  // PUT /books/:id
+  app.put('/books/:id', async (req,res) => {
+    try {
+      const id = new ObjectId(req.params.id);
+      const { title, author, genre, stock } = req.body;
+      const result = await books.findOneAndUpdate(
+        { _id: id },
+        { $set: { ...(title!==undefined && { title }), ...(author!==undefined && { author }), ...(genre!==undefined && { genre }), ...(stock!==undefined && { stock: Number(stock) }) } },
+        { returnDocument: 'after' }
+      );
+      if(!result.value) return res.status(404).json({ error: 'Book not found' });
+      res.json(result.value);
+    } catch { res.status(400).json({ error: 'Invalid id' }); }
+  });
+
+  // DELETE /books/:id
+  app.delete('/books/:id', async (req,res) => {
+    try {
+      const r = await books.deleteOne({ _id: new ObjectId(req.params.id) });
+      if(r.deletedCount === 0) return res.status(404).json({ error: 'Book not found' });
+      res.json({ deleted: req.params.id });
+    } catch { res.status(400).json({ error: 'Invalid id' }); }
+  });
+
+  app.listen(PORT, () => console.log(`Bookstore API on ${PORT}`));
+}
+
+start().catch(e => { console.error(e); process.exit(1); });
+
+
+Install & run
+
+npm init -y
+npm i express mongodb
+node index.js
+
+3) Student Database System — demo of your original app improved (EJS frontend + CRUD)
+
+This one recreates your student app with EJS views (simple). Put server index.js and an views/ folder for index.ejs & edit.ejs and a public/css/style.css. I’ll provide index.js and short example EJS templates after the server.
+
+index.js
+
+// index.js  — Student DB (Express + EJS + MongoDB)
+const express = require('express');
+const { MongoClient, ObjectId } = require('mongodb');
+const path = require('path');
+const bodyParser = require('body-parser');
+
+const MONGO_URL = process.env.MONGO_URL || 'mongodb://localhost:27017';
+const DB = 'university';
+const PORT = process.env.PORT || 3002;
+
+async function main(){
+  const client = new MongoClient(MONGO_URL);
+  await client.connect();
+  console.log('Connected to MongoDB');
+  const db = client.db(DB);
+  const students = db.collection('students');
+
+  const app = express();
+  app.set('view engine', 'ejs');
+  app.set('views', path.join(__dirname, 'views'));
+  app.use(bodyParser.urlencoded({ extended: true }));
+  app.use(express.static(path.join(__dirname, 'public')));
+
+  // HOME (list)
+  app.get('/', async (req,res) => {
+    const list = await students.find().toArray();
+    res.render('index', { students: list });
+  });
+
+  // CREATE (form posts here)
+  app.post('/addstudent', async (req,res) => {
+    const { studentName, course, enrollmentYear } = req.body;
+    if(!studentName || !course || !enrollmentYear) return res.status(400).send('Missing fields');
+    await students.insertOne({ studentName, course, enrollmentYear: Number(enrollmentYear) });
+    res.redirect('/');
+  });
+
+  // EDIT page
+  app.get('/edit/:id', async (req,res) => {
+    try {
+      const s = await students.findOne({ _id: new ObjectId(req.params.id) });
+      if(!s) return res.status(404).send('Student not found');
+      res.render('edit', { student: s });
+    } catch { res.status(400).send('Invalid id'); }
+  });
+
+  // UPDATE
+  app.post('/update/:id', async (req,res) => {
+    try {
+      const id = new ObjectId(req.params.id);
+      const { studentName, course, enrollmentYear } = req.body;
+      await students.updateOne({ _id: id }, { $set: { studentName, course, enrollmentYear: Number(enrollmentYear) }});
+      res.redirect('/');
+    } catch { res.status(400).send('Invalid id'); }
+  });
+
+  // DELETE
+  app.get('/delete/:id', async (req,res) => {
+    try {
+      await students.deleteOne({ _id: new ObjectId(req.params.id) });
+      res.redirect('/');
+    } catch { res.status(400).send('Invalid id'); }
+  });
+
+  app.listen(PORT, () => console.log(`Student app running on http://localhost:${PORT}`));
+}
+
+main().catch(err => { console.error(err); process.exit(1); });
+
+
+Minimal views/index.ejs
+
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Students</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+  <div class="container">
+    <h1>Student Courses Database</h1>
+    <h2>Add a New Student</h2>
+    <form action="/addstudent" method="POST">
+      <input type="text" name="studentName" placeholder="Student Name" required>
+      <input type="text" name="course" placeholder="Course Name" required>
+      <input type="number" name="enrollmentYear" placeholder="Enrollment Year" required>
+      <button type="submit">Add Student</button>
+    </form>
+
+    <h2>Current Students</h2>
+    <table>
+      <thead><tr><th>Student Name</th><th>Course</th><th>Enrollment Year</th><th>Actions</th></tr></thead>
+      <tbody>
+        <% students.forEach(function(student){ %>
+          <tr>
+            <td><%= student.studentName %></td>
+            <td><%= student.course %></td>
+            <td><%= student.enrollmentYear %></td>
+            <td>
+              <a href="/edit/<%= student._id %>" class="edit">Edit</a>
+              <a href="/delete/<%= student._id %>" class="delete">Delete</a>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
+
+
+Minimal views/edit.ejs
+
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Edit Student</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+  <div class="container">
+    <h1>Edit Student</h1>
+    <form action="/update/<%= student._id %>" method="POST">
+      <input type="text" name="studentName" value="<%= student.studentName %>" required>
+      <input type="text" name="course" value="<%= student.course %>" required>
+      <input type="number" name="enrollmentYear" value="<%= student.enrollmentYear %>" required>
+      <button type="submit">Update Student</button>
+    </form>
+  </div>
+</body>
+</html>
+
+
+Install & run
+
+npm init -y
+npm i express mongodb ejs body-parser
+# create folders: views/, public/css/, put style.css into public/css/style.css
+node index.js
+
+4) Blog Post Manager — posts with title, body, author, tags
+
+Files: index.js (REST API)
+
+// index.js  — Blog Post Manager
+const express = require('express');
+const { MongoClient, ObjectId } = require('mongodb');
+
+const MONGO_URL = process.env.MONGO_URL || 'mongodb://localhost:27017';
+const DB = 'blogdb';
+const PORT = process.env.PORT || 3003;
+
+(async function(){
+  const client = new MongoClient(MONGO_URL);
+  await client.connect();
+  const db = client.db(DB);
+  const posts = db.collection('posts');
+  const app = express();
+  app.use(express.json());
+
+  // GET /posts  (optionally ?tag=...)
+  app.get('/posts', async (req,res) => {
+    const filter = {};
+    if (req.query.tag) filter.tags = req.query.tag;
+    const list = await posts.find(filter).sort({ createdAt: -1 }).toArray();
+    res.json(list);
+  });
+
+  // GET /posts/:id
+  app.get('/posts/:id', async (req,res) => {
+    try {
+      const p = await posts.findOne({ _id: new ObjectId(req.params.id) });
+      if (!p) return res.status(404).json({ error: 'Post not found' });
+      res.json(p);
+    } catch { res.status(400).json({ error: 'Invalid id' }); }
+  });
+
+  // POST /posts
+  app.post('/posts', async (req,res) => {
+    const { title, body, author, tags } = req.body;
+    if (!title || !body) return res.status(400).json({ error: 'title and body required' });
+    const r = await posts.insertOne({ title, body, author: author ?? 'Anonymous', tags: Array.isArray(tags) ? tags : (tags ? [tags] : []), createdAt: new Date() });
+    res.status(201).json({ id: r.insertedId });
+  });
+
+  // PUT /posts/:id
+  app.put('/posts/:id', async (req,res) => {
+    try {
+      const id = new ObjectId(req.params.id);
+      const { title, body, tags } = req.body;
+      const result = await posts.findOneAndUpdate(
+        { _id: id },
+        { $set: { ...(title!==undefined && { title }), ...(body!==undefined && { body }), ...(tags!==undefined && { tags }) } },
+        { returnDocument: 'after' }
+      );
+      if(!result.value) return res.status(404).json({ error: 'Post not found' });
+      res.json(result.value);
+    } catch { res.status(400).json({ error: 'Invalid id' }); }
+  });
+
+  // DELETE /posts/:id
+  app.delete('/posts/:id', async (req,res) => {
+    try {
+      const r = await posts.deleteOne({ _id: new ObjectId(req.params.id) });
+      if (r.deletedCount === 0) return res.status(404).json({ error: 'Post not found' });
+      res.json({ deleted: req.params.id });
+    } catch { res.status(400).json({ error: 'Invalid id' }); }
+  });
+
+  app.listen(PORT, () => console.log(`Blog API listening ${PORT}`));
+})();
+
+
+Install & run
+
+npm init -y
+npm i express mongodb
+node index.js
+
+5) Contact List Manager — name, phone, email (CRUD + search)
+
+Files: index.js only
+
+// index.js  — Contacts API
+const express = require('express');
+const { MongoClient, ObjectId } = require('mongodb');
+
+const MONGO_URL = process.env.MONGO_URL || 'mongodb://localhost:27017';
+const DB = 'contactsdb';
+const PORT = process.env.PORT || 3004;
+
+(async () => {
+  const client = new MongoClient(MONGO_URL);
+  await client.connect();
+  const db = client.db(DB);
+  const contacts = db.collection('contacts');
+  const app = express();
+  app.use(express.json());
+
+  // GET /contacts (optional q param to search name/email)
+  app.get('/contacts', async (req,res) => {
+    const q = req.query.q;
+    const filter = q ? { $or: [ { name: { $regex: q, $options: 'i' } }, { email: { $regex: q, $options: 'i' } } ] } : {};
+    const list = await contacts.find(filter).toArray();
+    res.json(list);
+  });
+
+  // POST /contacts
+  app.post('/contacts', async (req,res) => {
+    const { name, phone, email } = req.body;
+    if (!name || !phone) return res.status(400).json({ error: 'name and phone required' });
+    const r = await contacts.insertOne({ name, phone, email: email ?? '' });
+    res.status(201).json({ id: r.insertedId });
+  });
+
+  // PUT /contacts/:id
+  app.put('/contacts/:id', async (req,res) => {
+    try {
+      const id = new ObjectId(req.params.id);
+      const { name, phone, email } = req.body;
+      const result = await contacts.findOneAndUpdate(
+        { _id: id },
+        { $set: { ...(name!==undefined && { name }), ...(phone!==undefined && { phone }), ...(email!==undefined && { email }) } },
+        { returnDocument: 'after' }
+      );
+      if(!result.value) return res.status(404).json({ error: 'Contact not found' });
+      res.json(result.value);
+    } catch { res.status(400).json({ error: 'Invalid id' }); }
+  });
+
+  // DELETE /contacts/:id
+  app.delete('/contacts/:id', async (req,res) => {
+    try {
+      const r = await contacts.deleteOne({ _id: new ObjectId(req.params.id) });
+      if(r.deletedCount === 0) return res.status(404).json({ error: 'Contact not found' });
+      res.json({ deleted: req.params.id });
+    } catch { res.status(400).json({ error: 'Invalid id' }); }
+  });
+
+  app.listen(PORT, () => console.log(`Contacts API running on ${PORT}`));
+})();
+
+
+Install & run
+
+npm init -y
+npm i express mongodb
+node index.js
+
+package.json
+{
+  "name": "multiroom-chat",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
+
+
+Install:
+
+npm install
+
+server.js
+// server.js
+const express = require('express');
+const http = require('http');
+const { Server } = require('socket.io');
+
+const app = express();
+const server = http.createServer(app);
+const io = new Server(server);
+
+app.use(express.static('public'));
+
+// In-memory user store
+// users[socketId] = { username, room }
+const users = {};
+
+function getUsersInRoom(room) {
+  return Object.values(users)
+    .filter(u => u.room === room)
+    .map(u => u.username);
+}
+
+// When socket connects
+io.on('connection', (socket) => {
+  console.log('Socket connected:', socket.id);
+
+  // Default: client will emit 'joinRoom' with {username, room}
+  socket.on('joinRoom', ({ username, room }) => {
+    username = String(username || 'Anonymous').trim().slice(0, 30);
+    room = String(room || 'Lobby').trim().slice(0, 30);
+
+    // store
+    users[socket.id] = { username, room };
+    socket.join(room);
+
+    // notify others in room
+    socket.to(room).emit('notification', {
+      type: 'join',
+      message: `${username} joined the room.`,
+      username,
+    });
+
+    // send welcome to joining user
+    socket.emit('notification', {
+      type: 'welcome',
+      message: `Welcome ${username}! You joined ${room}.`,
+    });
+
+    // send updated user list for the room
+    io.to(room).emit('roomUsers', {
+      room,
+      users: getUsersInRoom(room),
+    });
+
+    console.log(`${username} joined ${room}`);
+  });
+
+  // Switch room
+  socket.on('switchRoom', ({ newRoom }) => {
+    const user = users[socket.id];
+    if (!user) return;
+    const oldRoom = user.room;
+    newRoom = String(newRoom || 'Lobby').trim().slice(0, 30);
+    if (oldRoom === newRoom) return;
+
+    // leave old and join new
+    socket.leave(oldRoom);
+    socket.to(oldRoom).emit('notification', {
+      type: 'leave',
+      message: `${user.username} left the room.`,
+      username: user.username,
+    });
+    users[socket.id].room = newRoom;
+    socket.join(newRoom);
+
+    socket.emit('notification', {
+      type: 'switch',
+      message: `You moved to ${newRoom}.`,
+    });
+
+    socket.to(newRoom).emit('notification', {
+      type: 'join',
+      message: `${user.username} joined the room.`,
+      username: user.username,
+    });
+
+    // update user lists
+    io.to(oldRoom).emit('roomUsers', {
+      room: oldRoom,
+      users: getUsersInRoom(oldRoom),
+    });
+    io.to(newRoom).emit('roomUsers', {
+      room: newRoom,
+      users: getUsersInRoom(newRoom),
+    });
+
+    console.log(`${user.username} switched from ${oldRoom} to ${newRoom}`);
+  });
+
+  // Rename username
+  socket.on('rename', ({ newName }) => {
+    const user = users[socket.id];
+    if (!user) return;
+    newName = String(newName || 'Anonymous').trim().slice(0, 30);
+    const oldName = user.username;
+    user.username = newName;
+
+    const room = user.room;
+    socket.to(room).emit('notification', {
+      type: 'rename',
+      message: `${oldName} is now known as ${newName}.`,
+      username: newName,
+    });
+
+    io.to(room).emit('roomUsers', {
+      room,
+      users: getUsersInRoom(room),
+    });
+
+    socket.emit('notification', { type: 'rename-ok', message: `You are now ${newName}` });
+    console.log(`${oldName} renamed to ${newName} in ${room}`);
+  });
+
+  // Chat message within room
+  socket.on('chatMessage', ({ text }) => {
+    const user = users[socket.id];
+    if (!user) return;
+    const room = user.room;
+    const payload = {
+      username: user.username,
+      text: String(text || '').slice(0, 1000),
+      ts: Date.now(),
+    };
+    io.to(room).emit('chatMessage', payload);
+  });
+
+  // Disconnect
+  socket.on('disconnect', () => {
+    const user = users[socket.id];
+    if (user) {
+      const { username, room } = user;
+      // remove
+      delete users[socket.id];
+      // notify others in room
+      socket.to(room).emit('notification', {
+        type: 'leave',
+        message: `${username} disconnected.`,
+        username,
+      });
+      // update user list
+      io.to(room).emit('roomUsers', {
+        room,
+        users: getUsersInRoom(room),
+      });
+      console.log(`${username} disconnected from ${room}`);
+    } else {
+      console.log('Socket disconnected (no user):', socket.id);
+    }
+  });
+});
+
+// Start server
+const PORT = process.env.PORT || 3000;
+server.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+
+public/index.html
+
+Save into public/index.html. This is a small client with: join form (username + room), messages area, notifications area, users list, and chat input.
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Multi-room Chat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Multi-room Chat</h1>
+      <div class="meta">
+        <label>Username: <input id="username" placeholder="Your name" maxlength="30"></label>
+        <label>Room: <input id="room" placeholder="Room name" maxlength="30" value="Lobby"></label>
+        <button id="joinBtn">Join</button>
+        <button id="leaveBtn" disabled>Leave</button>
+      </div>
+    </header>
+
+    <main>
+      <aside class="sidebar">
+        <h3>Users in room</h3>
+        <ul id="userList"></ul>
+      </aside>
+
+      <section class="chat">
+        <div id="notifArea" class="notifications"></div>
+        <div id="messages" class="messages"></div>
+
+        <form id="chatForm" class="chatForm">
+          <input id="msgInput" placeholder="Type a message..." autocomplete="off" maxlength="1000" />
+          <button type="submit">Send</button>
+        </form>
+
+        <div class="controls">
+          <input id="renameInput" placeholder="New name" maxlength="30">
+          <button id="renameBtn">Rename</button>
+          <input id="switchRoomInput" placeholder="New room" maxlength="30">
+          <button id="switchRoomBtn">Switch Room</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+(function(){
+  const socket = io();
+
+  // UI refs
+  const usernameEl = document.getElementById('username');
+  const roomEl = document.getElementById('room');
+  const joinBtn = document.getElementById('joinBtn');
+  const leaveBtn = document.getElementById('leaveBtn');
+  const messagesEl = document.getElementById('messages');
+  const notifEl = document.getElementById('notifArea');
+  const userListEl = document.getElementById('userList');
+
+  const chatForm = document.getElementById('chatForm');
+  const msgInput = document.getElementById('msgInput');
+  const renameInput = document.getElementById('renameInput');
+  const renameBtn = document.getElementById('renameBtn');
+  const switchRoomInput = document.getElementById('switchRoomInput');
+  const switchRoomBtn = document.getElementById('switchRoomBtn');
+
+  let joined = false;
+
+  function appendMessage({ username, text, ts }) {
+    const d = new Date(ts || Date.now());
+    const time = d.toLocaleTimeString();
+    const el = document.createElement('div');
+    el.className = 'msg';
+    el.innerHTML = `<span class="meta">[${time}] <strong>${escapeHtml(username)}</strong>:</span> <span class="txt">${escapeHtml(text)}</span>`;
+    messagesEl.appendChild(el);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function addNotification(text, kind = 'info') {
+    const el = document.createElement('div');
+    el.className = 'notif ' + kind;
+    el.textContent = text;
+    notifEl.appendChild(el);
+    // auto-remove after 6s
+    setTimeout(()=> el.remove(), 6000);
+  }
+
+  function renderUserList(users = []) {
+    userListEl.innerHTML = '';
+    users.forEach(u => {
+      const li = document.createElement('li');
+      li.textContent = u;
+      userListEl.appendChild(li);
+    });
+  }
+
+  // escape helper
+  function escapeHtml(s){ return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  // join
+  joinBtn.addEventListener('click', () => {
+    const username = usernameEl.value.trim() || 'Anonymous';
+    const room = roomEl.value.trim() || 'Lobby';
+    socket.emit('joinRoom', { username, room });
+    joined = true;
+    joinBtn.disabled = true;
+    leaveBtn.disabled = false;
+    addNotification(`You joined ${room}`, 'success');
+  });
+
+  // leave (disconnect from server side by leaving room locally)
+  leaveBtn.addEventListener('click', () => {
+    location.reload(); // quick way to leave/reset client state
+  });
+
+  // rename
+  renameBtn.addEventListener('click', () => {
+    const newName = renameInput.value.trim();
+    if(!newName) return addNotification('Enter a new name first', 'warn');
+    socket.emit('rename', { newName });
+    renameInput.value = '';
+  });
+
+  // switch room
+  switchRoomBtn.addEventListener('click', () => {
+    const newRoom = switchRoomInput.value.trim();
+    if(!newRoom) return addNotification('Enter a room name', 'warn');
+    socket.emit('switchRoom', { newRoom });
+    roomEl.value = newRoom;
+    switchRoomInput.value = '';
+  });
+
+  // sending chat
+  chatForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const txt = msgInput.value.trim();
+    if(!txt) return;
+    socket.emit('chatMessage', { text: txt });
+    msgInput.value = '';
+  });
+
+  // incoming messages & notifications
+  socket.on('chatMessage', (payload) => appendMessage(payload));
+  socket.on('notification', (payload) => {
+    addNotification(payload.message, payload.type === 'join' ? 'success' : payload.type === 'leave' ? 'error' : 'info');
+  });
+
+  socket.on('roomUsers', ({ room, users }) => {
+    renderUserList(users);
+  });
+
+  // friendly local feedback if disconnected
+  socket.on('disconnect', () => addNotification('Disconnected from server', 'error'));
+})();
+</script>
+</body>
+</html>
+
+public/style.css
+
+Save as public/style.css. Simple layout & colors.
+
+/* public/style.css */
+*{box-sizing:border-box}
+body{font-family:system-ui,Segoe UI,Roboto,Arial;background:#f4f7fb;color:#111;margin:0;padding:20px;display:flex;justify-content:center}
+.wrap{width:100%;max-width:1100px}
+header{display:flex;align-items:center;justify-content:space-between}
+header h1{margin:0;padding-right:12px}
+.meta{display:flex;gap:8px;align-items:center}
+.meta input{padding:6px 8px;border-radius:6px;border:1px solid #ccc}
+.meta button{padding:8px 10px;border-radius:6px;border:none;background:#007bff;color:#fff;cursor:pointer}
+main{display:flex;gap:18px;margin-top:16px}
+.sidebar{width:220px;background:#fff;padding:12px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.chat{flex:1;display:flex;flex-direction:column;gap:8px}
+.notifications{min-height:36px}
+.notif{padding:8px;border-radius:6px;margin-bottom:6px}
+.notif.info{background:#eef3ff;color:#044}
+.notif.success{background:#e6ffed;color:#0a620a}
+.notif.error{background:#ffe8e8;color:#7a0b0b}
+.messages{flex:1;background:#fff;padding:12px;border-radius:8px;overflow:auto;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.msg{margin-bottom:8px}
+.msg .meta{color:#666;margin-right:6px}
+.chatForm{display:flex;gap:8px}
+.chatForm input{flex:1;padding:10px;border-radius:8px;border:1px solid #ddd}
+.chatForm button{padding:10px 12px;border-radius:8px;border:none;background:#28a745;color:#fff;cursor:pointer}
+.controls{display:flex;gap:8px;margin-top:8px}
+.controls input{padding:8px;border-radius:6px;border:1px solid #ddd}
+.controls button{padding:8px;border-radius:6px;border:none;background:#6c757d;color:#fff;cursor:pointer}
+@media(max-width:880px){ main{flex-direction:column} .sidebar{width:100%} }
+
+1) bootstrap-business.html — Corporate site with navbar, cards, modal
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Acme Corp — Business</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand" href="#">Acme Corp</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div id="nav" class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#team">Team</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <button class="btn btn-outline-light ms-3" data-bs-toggle="modal" data-bs-target="#inquireModal">Inquire</button>
+    </div>
+  </div>
+</nav>
+
+<header class="py-5 bg-white">
+  <div class="container text-center">
+    <h1 class="display-5">We build enterprise-grade solutions</h1>
+    <p class="lead text-muted">Strategy • Design • Engineering</p>
+    <a class="btn btn-primary btn-lg" href="#services">Our Services</a>
+  </div>
+</header>
+
+<section id="services" class="py-5">
+  <div class="container">
+    <h2 class="mb-4">Services</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Consulting</h5>
+            <p class="card-text text-muted">Business & technical consulting to shape product strategy.</p>
+            <a href="#" class="btn btn-sm btn-outline-primary">Learn more</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Design</h5>
+            <p class="card-text text-muted">User-centered design, branding and UX systems.</p>
+            <a href="#" class="btn btn-sm btn-outline-primary">Learn more</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Engineering</h5>
+            <p class="card-text text-muted">Robust full-stack engineering and cloud deployments.</p>
+            <a href="#" class="btn btn-sm btn-outline-primary">Learn more</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="team" class="py-5 bg-white">
+  <div class="container">
+    <h2 class="mb-4">Leadership</h2>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="card text-center h-100">
+          <img src="https://picsum.photos/seed/leader1/400/300" class="card-img-top" alt="">
+          <div class="card-body">
+            <h6 class="mb-0">Priya Sharma</h6>
+            <small class="text-muted">CEO</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card text-center h-100">
+          <img src="https://picsum.photos/seed/leader2/400/300" class="card-img-top" alt="">
+          <div class="card-body">
+            <h6 class="mb-0">Rahul Verma</h6>
+            <small class="text-muted">CTO</small>
+          </div>
+        </div>
+      </div>
+      <!-- add more -->
+    </div>
+  </div>
+</section>
+
+<footer id="contact" class="py-4">
+  <div class="container d-flex justify-content-between align-items-center">
+    <div>© <span id="yr"></span> Acme Corp</div>
+    <div><a href="#" class="text-decoration-none">Privacy</a> · <a href="#" class="text-decoration-none">Terms</a></div>
+  </div>
+</footer>
+
+<!-- Inquiry Modal -->
+<div class="modal fade" id="inquireModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <form class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Request an inquiry</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3"><label class="form-label">Name</label><input class="form-control" required></div>
+        <div class="mb-3"><label class="form-label">Email</label><input type="email" class="form-control" required></div>
+        <div class="mb-3"><label class="form-label">Message</label><textarea class="form-control" rows="3"></textarea></div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button><button class="btn btn-primary">Send</button></div>
+    </form>
+  </div>
+</div>
+
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+2) bootstrap-portfolio.html — Portfolio using Bootstrap grid & utilities
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Portfolio — Your Name</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="#">YourName</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">☰</button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#work">Work</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="py-5 text-center bg-light">
+  <div class="container">
+    <h1 class="display-6">Hi, I'm Your Name</h1>
+    <p class="text-muted">Frontend Developer • Designer</p>
+  </div>
+</header>
+
+<section id="work" class="py-5">
+  <div class="container">
+    <h2 class="mb-4">Selected Projects</h2>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-4">
+        <div class="card h-100">
+          <img src="https://picsum.photos/seed/p1/800/500" class="card-img-top" alt="">
+          <div class="card-body">
+            <h5 class="card-title">Project One</h5>
+            <p class="card-text text-muted">Short project description and tech used.</p>
+            <a class="btn btn-outline-primary btn-sm" href="#">View</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="card h-100">
+          <img src="https://picsum.photos/seed/p2/800/500" class="card-img-top" alt="">
+          <div class="card-body">
+            <h5 class="card-title">Project Two</h5>
+            <p class="card-text text-muted">Short project description and tech used.</p>
+            <a class="btn btn-outline-primary btn-sm" href="#">View</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="card h-100">
+          <img src="https://picsum.photos/seed/p3/800/500" class="card-img-top" alt="">
+          <div class="card-body">
+            <h5 class="card-title">Project Three</h5>
+            <p class="card-text text-muted">Short project description and tech used.</p>
+            <a class="btn btn-outline-primary btn-sm" href="#">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="py-5 bg-white">
+  <div class="container">
+    <h3>Contact</h3>
+    <form class="row g-3">
+      <div class="col-md-6"><input class="form-control" placeholder="Name"></div>
+      <div class="col-md-6"><input class="form-control" placeholder="Email" type="email"></div>
+      <div class="col-12"><textarea class="form-control" rows="4" placeholder="Message"></textarea></div>
+      <div class="col-12"><button class="btn btn-primary">Send</button></div>
+    </form>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+3) bootstrap-product-showcase.html — Product catalog with carousel + cards
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Products — ShopName</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container"><a class="navbar-brand" href="#">ShopName</a></div>
+</nav>
+
+<div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active"><img src="https://picsum.photos/seed/c1/1400/400" class="d-block w-100" alt=""></div>
+    <div class="carousel-item"><img src="https://picsum.photos/seed/c2/1400/400" class="d-block w-100" alt=""></div>
+  </div>
+  <button class="carousel-control-prev" data-bs-target="#heroCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+  <button class="carousel-control-next" data-bs-target="#heroCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+</div>
+
+<section class="py-5">
+  <div class="container">
+    <h2>Featured Products</h2>
+    <div class="row g-4">
+      <!-- card -->
+      <div class="col-sm-6 col-md-4 col-lg-3">
+        <div class="card h-100">
+          <img src="https://picsum.photos/seed/prod1/600/400" class="card-img-top" alt="">
+          <div class="card-body d-flex flex-column">
+            <h6 class="card-title">Product A</h6>
+            <p class="mb-2 text-muted">₹ 1,499</p>
+            <div class="mt-auto d-flex justify-content-between">
+              <a class="btn btn-outline-primary btn-sm" href="#">Details</a>
+              <button class="btn btn-primary btn-sm">Buy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- repeat simple -->
+      <div class="col-sm-6 col-md-4 col-lg-3">
+        <div class="card h-100">
+          <img src="https://picsum.photos/seed/prod2/600/400" class="card-img-top" alt="">
+          <div class="card-body d-flex flex-column">
+            <h6 class="card-title">Product B</h6>
+            <p class="mb-2 text-muted">₹ 899</p>
+            <div class="mt-auto d-flex justify-content-between">
+              <a class="btn btn-outline-primary btn-sm" href="#">Details</a>
+              <button class="btn btn-primary btn-sm">Buy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- add more product cards as needed -->
+    </div>
+  </div>
+</section>
+
+<footer class="py-4 bg-dark text-white text-center">
+  <div class="container">© ShopName • All rights reserved</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+4) bootstrap-ecommerce-landing.html — E-Commerce landing page with navbar, carousel, footer
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Store — Landing</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="#">Store</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Deals</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Support</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active"><img src="https://picsum.photos/seed/e1/1400/500" class="d-block w-100" alt=""></div>
+    <div class="carousel-item"><img src="https://picsum.photos/seed/e2/1400/500" class="d-block w-100" alt=""></div>
+  </div>
+  <button class="carousel-control-prev" data-bs-target="#mainCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+  <button class="carousel-control-next" data-bs-target="#mainCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+</div>
+
+<section class="py-5">
+  <div class="container">
+    <h3>Top Categories</h3>
+    <div class="row gy-4">
+      <div class="col-md-3"><div class="card p-3 text-center"><img src="https://picsum.photos/seed/cat1/200/120" class="img-fluid mb-2"><h6>Electronics</h6></div></div>
+      <div class="col-md-3"><div class="card p-3 text-center"><img src="https://picsum.photos/seed/cat2/200/120" class="img-fluid mb-2"><h6>Home</h6></div></div>
+      <div class="col-md-3"><div class="card p-3 text-center"><img src="https://picsum.photos/seed/cat3/200/120" class="img-fluid mb-2"><h6>Fashion</h6></div></div>
+      <div class="col-md-3"><div class="card p-3 text-center"><img src="https://picsum.photos/seed/cat4/200/120" class="img-fluid mb-2"><h6>Sports</h6></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-dark text-white py-4">
+  <div class="container text-center">
+    <p class="mb-1">Subscribe for deals</p>
+    <form class="row g-2 justify-content-center">
+      <div class="col-auto"><input class="form-control" placeholder="Email"></div>
+      <div class="col-auto"><button class="btn btn-primary">Subscribe</button></div>
+    </form>
+    <small class="d-block mt-3">© Store • Built with Bootstrap</small>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+5) bootstrap-event-promo.html — College fest site with modal registration
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>College Fest</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-danger">
+  <div class="container"><a class="navbar-brand" href="#">FestX 2025</a></div>
+</nav>
+
+<header class="py-5 text-white" style="background: linear-gradient(90deg,#d6336c,#ff7a59);">
+  <div class="container text-center">
+    <h1>College FestX</h1>
+    <p class="lead">Music • Tech • Cultural • Sports</p>
+    <button class="btn btn-light btn-lg" data-bs-toggle="modal" data-bs-target="#registerModal">Register Now</button>
+  </div>
+</header>
+
+<section class="py-5 bg-white">
+  <div class="container">
+    <h3>Schedule Highlights</h3>
+    <div class="row gy-4">
+      <div class="col-md-4"><div class="card p-3"><h5>Day 1</h5><p>Inauguration & keynote</p></div></div>
+      <div class="col-md-4"><div class="card p-3"><h5>Day 2</h5><p>Workshops & competitions</p></div></div>
+      <div class="col-md-4"><div class="card p-3"><h5>Day 3</h5><p>Concert & closing</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="py-4 bg-light">
+  <div class="container text-center">Questions? <a href="mailto:fest@college.edu">fest@college.edu</a></div>
+</footer>
+
+<!-- Registration Modal -->
+<div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" id="regForm">
+      <div class="modal-header"><h5 class="modal-title">Event Registration</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="mb-3"><label class="form-label">Full Name</label><input name="name" class="form-control" required></div>
+        <div class="mb-3"><label class="form-label">Email</label><input type="email" name="email" class="form-control" required></div>
+        <div class="mb-3">
+          <label class="form-label">Events</label>
+          <select class="form-select" name="event"><option>Music</option><option>Tech Talk</option><option>Dance</option></select>
+        </div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button><button class="btn btn-danger" type="submit">Register</button></div>
+    </form>
+  </div>
+</div>
+
+<script>
+document.getElementById('regForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const name = fd.get('name');
+  // in demo we just show a message
+  const modal = bootstrap.Modal.getInstance(document.getElementById('registerModal'));
+  modal.hide();
+  alert('Thanks ' + name + '! Registration received.');
+  e.target.reset();
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
